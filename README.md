@@ -5,9 +5,19 @@ A web-based Inventory Management System built with ASP.NET Core MVC and C#. The 
 ## Application Screenshots
 
 ### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-![Inventory Management System Dashboard](screenshots/dashboard.png)
+### Products and Inventory
+![Products and Inventory](screenshots/products.png)
 
+### Asset Management
+![Asset Management](screenshots/assets.png)
+
+### Employee Management
+![Employee Management](screenshots/employees.png)
+
+### Maintenance Management
+![Maintenance Management](screenshots/maintenance.png)
 
 ## Features
 
