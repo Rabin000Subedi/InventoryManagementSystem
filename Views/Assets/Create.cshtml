@@ -1,0 +1,72 @@
+
+@model InventoryManagementSystem.Models.Asset
+
+@{
+    ViewData["Title"] = "Register Asset";
+}
+
+<h2 class="mb-4">Register New Asset</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label asp-for="AssetTag" class="form-label">
+                    Asset Tag
+                </label>
+                <input asp-for="AssetTag" class="form-control"
+                       placeholder="Example: AST-001" />
+                <span asp-validation-for="AssetTag"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SerialNumber" class="form-label">
+                    Serial Number
+                </label>
+                <input asp-for="SerialNumber" class="form-control"
+                       placeholder="Enter equipment serial number" />
+                <span asp-validation-for="SerialNumber"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ProductId" class="form-label">
+                    Equipment Type
+                </label>
+                <select asp-for="ProductId"
+                        asp-items="ViewBag.Products"
+                        class="form-select">
+                    <option value="">Select Equipment</option>
+                </select>
+                <span asp-validation-for="ProductId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label">
+                    Notes
+                </label>
+                <textarea asp-for="Notes" class="form-control"
+                          rows="3"
+                          placeholder="Optional equipment details"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Register Asset
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

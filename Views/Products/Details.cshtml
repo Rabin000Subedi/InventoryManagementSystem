@@ -1,0 +1,91 @@
+@model InventoryManagementSystem.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h2 class="mb-4">Product Details</h2>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <h4>@Model.Name</h4>
+
+        <hr />
+
+        <dl class="row">
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+            <dt class="col-sm-3">Unit Price</dt>
+            <dd class="col-sm-9">NPR @Model.Price.ToString("N2")</dd>
+
+            <dt class="col-sm-3">Available Quantity</dt>
+            <dd class="col-sm-9">@Model.Quantity</dd>
+
+            <dt class="col-sm-3">Low Stock Threshold</dt>
+            <dd class="col-sm-9">@Model.LowStockThreshold</dd>
+
+            <dt class="col-sm-3">Stock Status</dt>
+            <dd class="col-sm-9">
+                @if (Model.Quantity <= Model.LowStockThreshold)
+                {
+                    <span class="badge bg-danger">Low Stock</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">In Stock</span>
+                }
+            </dd>
+        </dl>
+
+        <hr />
+
+        <h5>Stock Transaction History</h5>
+
+        @if (Model.StockTransactions.Any())
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Movement</th>
+                        <th>Quantity</th>
+                        <th>Notes</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var transaction in Model.StockTransactions
+                        .OrderByDescending(t => t.CreatedAt))
+                    {
+                        <tr>
+                            <td>@transaction.MovementType</td>
+                            <td>@transaction.Quantity</td>
+                            <td>@transaction.Notes</td>
+                            <td>@transaction.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No stock transactions recorded.</p>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to Products
+        </a>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Edit Product
+        </a>
+
+    </div>
+</div>

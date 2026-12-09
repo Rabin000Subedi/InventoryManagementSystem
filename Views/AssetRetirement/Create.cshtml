@@ -1,0 +1,106 @@
+
+@{
+    ViewData["Title"] = "Retire Asset";
+}
+
+<h2 class="mb-4">Retire an Asset</h2>
+
+<div class="alert alert-warning">
+    <strong>Important:</strong> Retiring an asset permanently removes it
+    from active inventory. If the asset was lost, its stock quantity
+    will not be restored.
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Select Asset</label>
+
+                <select name="assetId" class="form-select" required>
+                    <option value="">-- Select an Asset --</option>
+
+                    @foreach (var asset in ViewBag.Assets)
+                    {
+                        <option value="@asset.Id">
+                            @asset.AssetTag - @asset.Product?.Name
+                            (Serial: @asset.SerialNumber)
+                            - Status: @asset.Status
+                        </option>
+                    }
+                </select>
+
+                <span class="text-danger">
+                    @Html.ValidationMessage("assetId")
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Retirement Reason</label>
+
+                <textarea name="retirementReason"
+                          class="form-control"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="Explain why this asset is being retired..."
+                          required></textarea>
+
+                <span class="text-danger">
+                    @Html.ValidationMessage("retirementReason")
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Disposal Method</label>
+
+                <select name="disposalMethod" class="form-select" required>
+                    <option value="">-- Select Disposal Method --</option>
+                    <option value="Sold">Sold</option>
+                    <option value="Recycled">Recycled</option>
+                    <option value="Donated">Donated</option>
+                    <option value="Written Off">Written Off</option>
+                </select>
+
+                <span class="text-danger">
+                    @Html.ValidationMessage("disposalMethod")
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Authorized By</label>
+
+                <input type="text"
+                       name="authorizedBy"
+                       class="form-control"
+                       maxlength="100"
+                       placeholder="Name of approving person"
+                       required />
+
+                <span class="text-danger">
+                    @Html.ValidationMessage("authorizedBy")
+                </span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Additional Notes</label>
+
+                <textarea name="additionalNotes"
+                          class="form-control"
+                          rows="3"
+                          placeholder="Optional additional information..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-danger">
+                Retire Asset
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>

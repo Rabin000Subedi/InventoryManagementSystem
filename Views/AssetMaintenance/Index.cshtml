@@ -1,0 +1,82 @@
+
+@model IEnumerable<InventoryManagementSystem.Models.AssetMaintenance>
+
+@{
+    ViewData["Title"] = "Asset Maintenance";
+}
+
+<h2 class="mb-4">Asset Maintenance Records</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Send Asset for Maintenance
+    </a>
+</p>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Asset Tag</th>
+            <th>Equipment</th>
+            <th>Reason</th>
+            <th>Maintenance Date</th>
+            <th>Completion Date</th>
+            <th>Status</th>
+            <th>Repair Notes</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var record in Model)
+        {
+            <tr>
+                <td>@record.Asset?.AssetTag</td>
+                <td>@record.Asset?.Product?.Name</td>
+                <td>@record.MaintenanceReason</td>
+                <td>@record.MaintenanceDate.ToLocalTime().ToString("dd MMM yyyy")</td>
+                <td>
+                    @(record.CompletionDate?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")
+                </td>
+                <td>
+                    @record.Status
+                </td>
+                <td>@(record.RepairNotes ?? "-")</td>
+                <td>
+                    @if (record.Status == "In Progress")
+                    {
+                        <form asp-action="Complete" method="post">
+                            <input type="hidden" name="id" value="@record.Id" />
+
+                            <input type="text"
+                                   name="repairNotes"
+                                   class="form-control mb-2"
+                                   placeholder="Repair notes" />
+
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Complete
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Completed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

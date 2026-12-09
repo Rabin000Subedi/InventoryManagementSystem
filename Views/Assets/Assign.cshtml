@@ -1,0 +1,60 @@
+
+@model InventoryManagementSystem.ViewModels.AssignAssetViewModel
+
+@{
+    ViewData["Title"] = "Assign Asset";
+}
+
+<h2 class="mb-4">Assign Asset to Employee</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Assign" method="post">
+
+            <div class="mb-3">
+                <label asp-for="AssetId" class="form-label">
+                    Select Asset
+                </label>
+
+                <select asp-for="AssetId"
+                        asp-items="ViewBag.Assets"
+                        class="form-select">
+                    <option value="">-- Select an Asset --</option>
+                </select>
+
+                <span asp-validation-for="AssetId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EmployeeId" class="form-label">
+                    Select Employee
+                </label>
+
+                <select asp-for="EmployeeId"
+                        asp-items="ViewBag.Employees"
+                        class="form-select">
+                    <option value="">-- Select an Employee --</option>
+                </select>
+
+                <span asp-validation-for="EmployeeId"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Assign Asset
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

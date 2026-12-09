@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# macOS
+.DS_Store
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Local development configuration
+appsettings.Development.json
+
+# Environment and secret files
+.env
+.env.*
+secrets.json

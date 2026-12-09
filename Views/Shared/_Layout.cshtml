@@ -1,0 +1,187 @@
+﻿
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - InventoryManagementSystem</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/InventoryManagementSystem.styles.css" asp-append-version="true" />
+
+    <style>
+        .navbar-brand {
+            font-size: 1.1rem;
+            font-weight: 500;
+            white-space: nowrap;
+            margin-right: 12px;
+        }
+
+        .main-nav {
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            gap: 2px;
+        }
+
+        .main-nav .nav-link {
+            font-size: 0.9rem;
+            padding: 0.65rem 0.45rem;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #0d6efd !important;
+            font-weight: 600;
+            border-bottom: 3px solid #0d6efd;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #0d6efd !important;
+        }
+
+        .account-nav {
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        @@media (max-width: 1199.98px) {
+            .main-nav {
+                flex-wrap: wrap;
+            }
+
+            .account-nav {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                <a class="navbar-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    InventoryManagementSystem
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav main-nav">
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "text-dark")"
+                               asp-controller="Home" asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Categories" ? "active" : "text-dark")"
+                               asp-controller="Categories" asp-action="Index">
+                                Categories
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Products" ? "active" : "text-dark")"
+                               asp-controller="Products" asp-action="Index">
+                                Products
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Employees" ? "active" : "text-dark")"
+                               asp-controller="Employees" asp-action="Index">
+                                Employees
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Stock" ? "active" : "text-dark")"
+                               asp-controller="Stock" asp-action="Index">
+                                Stock Management
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Assets" ? "active" : "text-dark")"
+                               asp-controller="Assets" asp-action="Index">
+                                Asset Management
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "AssetMaintenance" ? "active" : "text-dark")"
+                               asp-controller="AssetMaintenance" asp-action="Index">
+                                Maintenance
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "AssetRetirement" ? "active" : "text-dark")"
+                               asp-controller="AssetRetirement" asp-action="Index">
+                                Retired Assets
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "text-dark")"
+                               asp-controller="Home" asp-action="Privacy">
+                                Privacy
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <div class="account-nav">
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - InventoryManagementSystem -
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+
+@model IEnumerable<InventoryManagementSystem.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>IT Inventory Products</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Product</a>
+</p>
+
+
+<form asp-action="Index" method="get" class="row g-3 mb-4">
+
+    <div class="col-md-5">
+        <input type="text"
+               name="searchString"
+               value="@ViewBag.SearchString"
+               class="form-control"
+               placeholder="Search products by name..." />
+    </div>
+
+    <div class="col-md-4">
+        <select name="categoryId"
+                asp-items="ViewBag.Categories"
+                class="form-select">
+            <option value="">All Categories</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+    <select name="sortOrder" class="form-select">
+        <option value="name"
+                selected="@(ViewBag.CurrentSort == null || ViewBag.CurrentSort == "name")">
+            Name (A-Z)
+        </option>
+
+        <option value="price_asc"
+                selected="@(ViewBag.CurrentSort == "price_asc")">
+            Price (Lowest First)
+        </option>
+
+        <option value="price_desc"
+                selected="@(ViewBag.CurrentSort == "price_desc")">
+            Price (Highest First)
+        </option>
+
+        <option value="quantity_asc"
+                selected="@(ViewBag.CurrentSort == "quantity_asc")">
+            Quantity (Lowest First)
+        </option>
+
+        <option value="quantity_desc"
+                selected="@(ViewBag.CurrentSort == "quantity_desc")">
+            Quantity (Highest First)
+        </option>
+    </select>
+</div>
+
+    <div class="col-md-12">
+        <button type="submit" class="btn btn-primary">
+            Search / Filter
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Clear
+        </a>
+    </div>
+
+    
+
+</form>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (NPR)</th>
+            <th>Quantity</th>
+            <th>Stock Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Category?.Name</td>
+                <td>@product.Price.ToString("N2")</td>
+                <td>@product.Quantity</td>
+
+                <td>
+                    @if (product.Quantity <= product.LowStockThreshold)
+                    {
+                        <span class="badge bg-danger">Low Stock</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">In Stock</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@product.Id"
+                       class="btn btn-sm btn-warning">Edit</a>
+
+                    <a asp-action="Details"
+                     asp-route-id="@product.Id"
+                     class="btn btn-sm btn-info">
+                     Details
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@product.Id"
+                       class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,135 @@
+
+@model InventoryManagementSystem.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+
+    var assetHistory = ViewBag.AssetHistory
+        as List<InventoryManagementSystem.Models.AssetAssignment>;
+}
+
+<h2 class="mb-4">Employee Profile</h2>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Employee Information</h5>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Employee Code</dt>
+            <dd class="col-sm-9">@Model.EmployeeCode</dd>
+
+            <dt class="col-sm-3">Full Name</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+
+            <dt class="col-sm-3">Email Address</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+
+            <dt class="col-sm-3">Phone Number</dt>
+            <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9">@Model.Department</dd>
+
+            <dt class="col-sm-3">Employment Status</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsActive)
+                {
+                    <span class="badge bg-success">Active</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Inactive</span>
+                }
+            </dd>
+        </dl>
+    </div>
+
+    <div class="card-footer bg-white">
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Edit Employee
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back to Employees
+        </a>
+    </div>
+</div>
+
+<!-- Asset Assignment History -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Asset Assignment History</h5>
+    </div>
+
+    <div class="card-body">
+        @if (assetHistory != null && assetHistory.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Asset Tag</th>
+                            <th>Equipment</th>
+                            <th>Serial Number</th>
+                            <th>Assigned Date</th>
+                            <th>Resolution Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var assignment in assetHistory)
+                        {
+                            <tr>
+                                <td>@assignment.Asset?.AssetTag</td>
+                                <td>@assignment.Asset?.Product?.Name</td>
+                                <td>@assignment.Asset?.SerialNumber</td>
+
+                                <td>
+                                    @assignment.AssignedDate.ToLocalTime().ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    @if (assignment.ReturnedDate.HasValue)
+                                    {
+                                        @assignment.ReturnedDate.Value.ToLocalTime().ToString("dd MMM yyyy")
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @if (assignment.ResolutionType == "Lost")
+                                    {
+                                        <span class="badge bg-dark">Lost</span>
+                                    }
+                                    else if (assignment.ReturnedDate == null)
+                                    {
+                                        <span class="badge bg-primary">Currently Assigned</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Returned</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p class="text-muted mb-0">
+                No asset assignment history is available for this employee.
+            </p>
+        }
+    </div>
+</div>

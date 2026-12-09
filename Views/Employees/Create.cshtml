@@ -1,0 +1,101 @@
+
+@model InventoryManagementSystem.Models.Employee
+
+@{
+    ViewData["Title"] = "Register Employee";
+}
+
+<h2 class="mb-4">Register New Employee</h2>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label asp-for="EmployeeCode" class="form-label">
+                    Employee Code
+                </label>
+                <input asp-for="EmployeeCode" class="form-control"
+                       placeholder="Example: EMP001" />
+                <span asp-validation-for="EmployeeCode"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label">
+                    Full Name
+                </label>
+                <input asp-for="FullName" class="form-control"
+                       placeholder="Enter employee name" />
+                <span asp-validation-for="FullName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">
+                    Email Address
+                </label>
+                <input asp-for="Email" class="form-control"
+                       placeholder="employee@company.com" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+    <label asp-for="PhoneNumber" class="form-label">
+        Phone Number
+    </label>
+    <input asp-for="PhoneNumber"
+           class="form-control"
+           type="tel"
+           inputmode="numeric"
+           maxlength="10"
+           placeholder="Enter 10-digit phone number" />
+    <span asp-validation-for="PhoneNumber"
+          class="text-danger"></span>
+</div>
+
+            <div class="mb-3">
+                <label asp-for="Department" class="form-label">
+                    Department
+                </label>
+                <select asp-for="Department" class="form-select">
+                    <option value="">Select Department</option>
+                    <option>IT Support</option>
+                    <option>Software Development</option>
+                    <option>Human Resources</option>
+                    <option>Finance</option>
+                    <option>Administration</option>
+                    <option>Management</option>
+                </select>
+                <span asp-validation-for="Department"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+    <label asp-for="IsActive" class="form-label">
+        Employee Status
+    </label>
+    <select asp-for="IsActive" class="form-select">
+        <option value="true">Active</option>
+        <option value="false">Inactive</option>
+    </select>
+</div>
+
+            <button type="submit" class="btn btn-primary">
+                Register Employee
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

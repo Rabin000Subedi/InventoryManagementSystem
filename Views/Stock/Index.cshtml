@@ -1,0 +1,83 @@
+
+@model IEnumerable<InventoryManagementSystem.Models.StockTransaction>
+
+@{
+    ViewData["Title"] = "Stock History";
+}
+
+<h2 class="mb-3">Stock Transaction History</h2>
+
+<p class="text-muted">
+    View all stock movements recorded in your inventory.
+</p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-muted">
+        Total Transactions: <strong>@Model.Count()</strong>
+    </span>
+
+    <a asp-action="Create" class="btn btn-primary">
+        Record Stock Movement
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No stock transactions have been recorded yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Movement Type</th>
+                    <th>Quantity</th>
+                    <th>Notes</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var transaction in Model)
+                {
+                    <tr>
+                        <td>@transaction.Id</td>
+
+                        <td>
+                            <strong>@transaction.Product?.Name</strong>
+                        </td>
+
+                        <td>
+                            @if (transaction.MovementType == "Stock In")
+                            {
+                                <span class="badge bg-success">Stock In</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Stock Out</span>
+                            }
+                        </td>
+
+                        <td>@transaction.Quantity</td>
+
+                        <td>
+                            @(string.IsNullOrWhiteSpace(transaction.Notes)
+                                ? "—"
+                                : transaction.Notes)
+                        </td>
+
+                        <td>
+                            @transaction.CreatedAt.ToLocalTime()
+                                .ToString("dd MMM yyyy, hh:mm tt")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

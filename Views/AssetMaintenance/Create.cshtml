@@ -1,0 +1,53 @@
+
+@{
+    ViewData["Title"] = "Send Asset for Maintenance";
+}
+
+<h2 class="mb-4">Send Asset for Maintenance</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Select Asset</label>
+
+        <select name="assetId" class="form-select" required>
+            <option value="">-- Select an Asset --</option>
+
+            @foreach (var asset in ViewBag.Assets)
+            {
+                <option value="@asset.Id">
+                    @asset.AssetTag - @asset.Product?.Name
+                    (Serial: @asset.SerialNumber)
+                </option>
+            }
+        </select>
+
+        <span class="text-danger">
+            @Html.ValidationMessage("assetId")
+        </span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Maintenance Reason</label>
+
+        <textarea name="maintenanceReason"
+                  class="form-control"
+                  rows="4"
+                  maxlength="500"
+                  placeholder="Describe why this asset requires maintenance..."
+                  required></textarea>
+
+        <span class="text-danger">
+            @Html.ValidationMessage("maintenanceReason")
+        </span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Send for Maintenance
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

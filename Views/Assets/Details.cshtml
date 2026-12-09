@@ -1,0 +1,225 @@
+
+@model InventoryManagementSystem.Models.Asset
+
+@{
+    ViewData["Title"] = "Asset Details";
+
+    var assignmentHistory =
+        ViewBag.AssignmentHistory as IEnumerable<InventoryManagementSystem.Models.AssetAssignment>;
+}
+
+<h2 class="mb-4">Asset Details</h2>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Asset Information</h5>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Asset Tag</dt>
+            <dd class="col-sm-9">@Model.AssetTag</dd>
+
+            <dt class="col-sm-3">Equipment</dt>
+            <dd class="col-sm-9">@Model.Product?.Name</dd>
+
+            <dt class="col-sm-3">Serial Number</dt>
+            <dd class="col-sm-9">@Model.SerialNumber</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">
+                @Model.Product?.Category?.Name
+            </dd>
+
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">
+                @if (Model.Status == "Available")
+                {
+                    <span class="badge bg-success">Available</span>
+                }
+                else if (Model.Status == "Assigned")
+                {
+                    <span class="badge bg-primary">Assigned</span>
+                }
+                else if (Model.Status == "Maintenance")
+                {
+                    <span class="badge bg-warning text-dark">Maintenance</span>
+                }
+                else if (Model.Status == "Lost")
+                {
+                    <span class="badge bg-dark">Lost</span>
+                }
+                else if (Model.Status == "Retired")
+                {
+                    <span class="badge bg-danger">Retired</span>
+                }
+                else
+                {
+                    <strong>@Model.Status</strong>
+                }
+            </dd>
+
+            <dt class="col-sm-3">Assigned Employee</dt>
+            <dd class="col-sm-9">
+                @(Model.Employee?.FullName ?? "Not assigned")
+            </dd>
+
+            <dt class="col-sm-3">Assigned Date</dt>
+            <dd class="col-sm-9">
+                @(Model.AssignedDate?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")
+            </dd>
+
+            <dt class="col-sm-3">Last Return Date</dt>
+            <dd class="col-sm-9">
+                @(Model.ReturnDate?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")
+            </dd>
+
+            <dt class="col-sm-3">Notes</dt>
+            <dd class="col-sm-9">
+                @(Model.Notes ?? "-")
+            </dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Assignment History</h5>
+    </div>
+
+    <div class="card-body">
+        @if (assignmentHistory != null && assignmentHistory.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Assigned Date</th>
+                        <th>Resolution Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var record in assignmentHistory)
+                    {
+                        <tr>
+                            <td>@record.Employee?.FullName</td>
+
+                            <td>
+                                @record.AssignedDate.ToLocalTime().ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+                                @(record.ReturnedDate?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")
+                            </td>
+
+                            <td>
+                                @if (record.ResolutionType == "Lost")
+                                {
+                                    <span class="badge bg-dark">Lost</span>
+                                }
+                                else if (record.ReturnedDate == null)
+                                {
+                                    <span class="badge bg-primary">Currently Assigned</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">Returned</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted mb-0">No assignment history available.</p>
+        }
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Maintenance History</h5>
+    </div>
+
+    <div class="card-body">
+        @if (Model.MaintenanceRecords.Any())
+        {
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Reason</th>
+                        <th>Maintenance Date</th>
+                        <th>Completion Date</th>
+                        <th>Status</th>
+                        <th>Repair Notes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var record in Model.MaintenanceRecords.OrderByDescending(m => m.MaintenanceDate))
+                    {
+                        <tr>
+                            <td>@record.MaintenanceReason</td>
+
+                            <td>
+                                @record.MaintenanceDate.ToLocalTime().ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+                                @(record.CompletionDate?.ToLocalTime().ToString("dd MMM yyyy") ?? "-")
+                            </td>
+
+                            <td>@record.Status</td>
+
+                            <td>@(record.RepairNotes ?? "-")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted mb-0">No maintenance history available.</p>
+        }
+    </div>
+</div>
+
+@if (Model.Retirement != null)
+{
+    <div class="card mb-4 border-danger">
+        <div class="card-header">
+            <h5 class="mb-0">Retirement Information</h5>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Retirement Reason</dt>
+                <dd class="col-sm-9">@Model.Retirement.RetirementReason</dd>
+
+                <dt class="col-sm-3">Disposal Method</dt>
+                <dd class="col-sm-9">@Model.Retirement.DisposalMethod</dd>
+
+                <dt class="col-sm-3">Retirement Date</dt>
+                <dd class="col-sm-9">
+                    @Model.Retirement.RetirementDate.ToLocalTime().ToString("dd MMM yyyy")
+                </dd>
+
+                <dt class="col-sm-3">Authorized By</dt>
+                <dd class="col-sm-9">@Model.Retirement.AuthorizedBy</dd>
+
+                <dt class="col-sm-3">Additional Notes</dt>
+                <dd class="col-sm-9">
+                    @(Model.Retirement.AdditionalNotes ?? "-")
+                </dd>
+            </dl>
+        </div>
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Assets
+</a>
