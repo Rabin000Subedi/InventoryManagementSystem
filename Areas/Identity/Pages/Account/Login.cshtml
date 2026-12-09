@@ -1,0 +1,135 @@
+
+@page
+@model InventoryManagementSystem.Areas.Identity.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 430px;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .login-card h2 {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #212529;
+    }
+
+    .login-subtitle {
+        text-align: center;
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    .login-card label {
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .login-card .form-control {
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .login-button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: 12px;
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 24px;
+        color: #6c757d;
+    }
+
+    .login-footer a {
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    @@media (max-width: 480px) {
+        .login-card {
+            padding: 28px 22px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <h2>Welcome Back</h2>
+        <p class="login-subtitle">
+            Sign in to your inventory management account
+        </p>
+
+        <form method="post">
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"
+                 role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email">Email Address</label>
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       placeholder="Enter your email"
+                       autocomplete="username" />
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password">Password</label>
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" />
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe"
+                       class="form-check-input" />
+                <label asp-for="Input.RememberMe"
+                       class="form-check-label">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary login-button">
+                Sign In
+            </button>
+        </form>
+
+        <div class="login-footer">
+            Don't have an account?
+            <a asp-page="./Register">Register here</a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -2,6 +2,10 @@
 @{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    var isLoginPage =
+        ViewContext.RouteData.Values["area"]?.ToString() == "Identity" &&
+        ViewContext.RouteData.Values["page"]?.ToString() == "/Account/Login";
 }
 
 <!DOCTYPE html>
@@ -66,103 +70,107 @@
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
 
-                <a class="navbar-brand"
-                   asp-controller="Home"
-                   asp-action="Index">
-                    InventoryManagementSystem
-                </a>
+    @if (!isLoginPage)
+    {
+        <header>
+            <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
+                <div class="container-fluid">
 
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                    <a class="navbar-brand"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        InventoryManagementSystem
+                    </a>
 
-                <div class="navbar-collapse collapse" id="mainNavbar">
+                    <button class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#mainNavbar"
+                            aria-controls="mainNavbar"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
-                    <ul class="navbar-nav main-nav">
+                    <div class="navbar-collapse collapse" id="mainNavbar">
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "text-dark")"
-                               asp-controller="Home" asp-action="Index">
-                                Home
-                            </a>
-                        </li>
+                        <ul class="navbar-nav main-nav">
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Categories" ? "active" : "text-dark")"
-                               asp-controller="Categories" asp-action="Index">
-                                Categories
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "text-dark")"
+                                   asp-controller="Home" asp-action="Index">
+                                    Home
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Products" ? "active" : "text-dark")"
-                               asp-controller="Products" asp-action="Index">
-                                Products
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Categories" ? "active" : "text-dark")"
+                                   asp-controller="Categories" asp-action="Index">
+                                    Categories
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Employees" ? "active" : "text-dark")"
-                               asp-controller="Employees" asp-action="Index">
-                                Employees
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Products" ? "active" : "text-dark")"
+                                   asp-controller="Products" asp-action="Index">
+                                    Products
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Stock" ? "active" : "text-dark")"
-                               asp-controller="Stock" asp-action="Index">
-                                Stock Management
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Employees" ? "active" : "text-dark")"
+                                   asp-controller="Employees" asp-action="Index">
+                                    Employees
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Assets" ? "active" : "text-dark")"
-                               asp-controller="Assets" asp-action="Index">
-                                Asset Management
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Stock" ? "active" : "text-dark")"
+                                   asp-controller="Stock" asp-action="Index">
+                                    Stock Management
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "AssetMaintenance" ? "active" : "text-dark")"
-                               asp-controller="AssetMaintenance" asp-action="Index">
-                                Maintenance
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Assets" ? "active" : "text-dark")"
+                                   asp-controller="Assets" asp-action="Index">
+                                    Asset Management
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "AssetRetirement" ? "active" : "text-dark")"
-                               asp-controller="AssetRetirement" asp-action="Index">
-                                Retired Assets
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "AssetMaintenance" ? "active" : "text-dark")"
+                                   asp-controller="AssetMaintenance" asp-action="Index">
+                                    Maintenance
+                                </a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "text-dark")"
-                               asp-controller="Home" asp-action="Privacy">
-                                Privacy
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "AssetRetirement" ? "active" : "text-dark")"
+                                   asp-controller="AssetRetirement" asp-action="Index">
+                                    Retired Assets
+                                </a>
+                            </li>
 
-                    </ul>
+                            <li class="nav-item">
+                                <a class="nav-link @(currentController == "Home" && currentAction == "Privacy" ? "active" : "text-dark")"
+                                   asp-controller="Home" asp-action="Privacy">
+                                    Privacy
+                                </a>
+                            </li>
 
-                    <div class="account-nav">
-                        <partial name="_LoginPartial" />
+                        </ul>
+
+                        <div class="account-nav">
+                            <partial name="_LoginPartial" />
+                        </div>
+
                     </div>
-
                 </div>
-            </div>
-        </nav>
-    </header>
+            </nav>
+        </header>
+    }
 
     <div class="container">
         <main role="main" class="pb-3">
