@@ -1,110 +1,100 @@
-﻿
-
-@{
-ViewData["Title"] = "Privacy Policy";
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
 }
 
-\<div class="container py-4">     \<div class="mb-4">         \<h1 class="fw-bold">Privacy Policy\</h1>         \<p class="text-muted">Inventory Management System\</p>         \<hr />     \</div>
+<div class="container mt-4 mb-5">
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">Privacy Policy</h1>
+        <p class="text-muted">Inventory Management System</p>
+        <hr />
+    </div>
 
-```
-<section class="mb-4">
-    <h4>1. Introduction</h4>
-    <p>
-        This Privacy Policy explains how the Inventory Management System
-        collects, stores, and uses information entered into the application.
-        The system is designed to help organizations manage their products,
-        employees, company assets, and maintenance records.
-    </p>
-</section>
+    <section class="mb-4">
+        <h3>1. Introduction</h3>
+        <p>
+            This Privacy Policy explains how the Inventory Management System
+            collects, stores, and uses information entered into the application.
+            The system is designed to help organizations manage their products,
+            employees, company assets, and maintenance records.
+        </p>
+    </section>
 
-<section class="mb-4">
-    <h4>2. Information We Collect</h4>
-    <p>The application may store the following information:</p>
-    <ul>
-        <li><strong>Account Information:</strong> Email addresses and authentication information used to access the system.</li>
-        <li><strong>Employee Information:</strong> Employee names, identification codes, phone numbers, email addresses, and departments.</li>
-        <li><strong>Product Information:</strong> Product names, descriptions, categories, prices, and stock quantities.</li>
-        <li><strong>Asset Information:</strong> Asset tags, serial numbers, assigned employees, asset status, and related notes.</li>
-        <li><strong>Maintenance Records:</strong> Maintenance details and relevant asset maintenance history.</li>
-        <li><strong>Retirement Records:</strong> Information about retired or disposed assets, including retirement reasons and related notes.</li>
-    </ul>
-</section>
+    <section class="mb-4">
+        <h3>2. Information We Collect</h3>
+        <p>The application may store the following information:</p>
+        <ul>
+            <li><strong>Account Information:</strong> Email addresses and authentication information used to access the system.</li>
+            <li><strong>Employee Information:</strong> Employee names, identification codes, phone numbers, email addresses, and departments.</li>
+            <li><strong>Product Information:</strong> Product names, descriptions, categories, prices, and stock quantities.</li>
+            <li><strong>Asset Information:</strong> Asset tags, serial numbers, assigned employees, asset status, and related notes.</li>
+            <li><strong>Maintenance Records:</strong> Maintenance details and relevant asset maintenance history.</li>
+            <li><strong>Retirement Records:</strong> Information about retired or disposed assets, including retirement reasons and related notes.</li>
+        </ul>
+    </section>
 
-<section class="mb-4">
-    <h4>3. How Information Is Used</h4>
-    <p>Information stored in the application is used to:</p>
-    <ul>
-        <li>Manage inventory and monitor stock levels.</li>
-        <li>Register and track company assets.</li>
-        <li>Manage employee information and asset assignments.</li>
-        <li>Maintain asset maintenance and retirement history.</li>
-        <li>Support inventory reporting and administrative activities.</li>
-        <li>Authenticate users and restrict access to authorized accounts.</li>
-    </ul>
-</section>
+    <section class="mb-4">
+        <h3>3. How Information Is Used</h3>
+        <p>Information stored in the application is used to:</p>
+        <ul>
+            <li>Manage products and monitor inventory levels.</li>
+            <li>Maintain employee records.</li>
+            <li>Track company assets and their assignments.</li>
+            <li>Record asset maintenance and retirement activities.</li>
+            <li>Support daily inventory management operations.</li>
+        </ul>
+    </section>
 
-<section class="mb-4">
-    <h4>4. Data Storage and Security</h4>
-    <p>
-        The application uses a SQLite database to store its operational
-        information. User authentication is managed through ASP.NET Core
-        Identity.
-    </p>
-    <p>
-        Users should keep their login credentials confidential and only
-        enter information that is necessary for the operation of the system.
-        Appropriate database backups and access controls should be maintained
-        by the organization operating the application.
-    </p>
-</section>
+    <section class="mb-4">
+        <h3>4. Data Storage and Security</h3>
+        <p>
+            The application uses an SQLite database to store its information.
+            User authentication is managed through ASP.NET Core Identity.
+            Users should keep their login credentials confidential and
+            organizations should maintain appropriate access controls and
+            regular database backups.
+        </p>
+    </section>
 
-<section class="mb-4">
-    <h4>5. Data Access and Confidentiality</h4>
-    <p>
-        Access to the application's management features requires an
-        authenticated account. Users should not share their login credentials
-        or access information belonging to the organization without
-        authorization.
-    </p>
-    <p>
-        The organization operating the system is responsible for managing
-        user access and ensuring that stored information is handled
-        appropriately.
-    </p>
-</section>
+    <section class="mb-4">
+        <h3>5. Data Access and Confidentiality</h3>
+        <p>
+            Access to the application's management features requires an
+            authenticated account. Organizations are responsible for managing
+            user access and ensuring that stored information is handled
+            appropriately.
+        </p>
+    </section>
 
-<section class="mb-4">
-    <h4>6. Data Retention</h4>
-    <p>
-        Employee, inventory, asset, maintenance, and retirement information
-        may be retained for operational and record-keeping purposes.
-        Historical records may be preserved to maintain an accurate history
-        of company assets and their activities.
-    </p>
-</section>
+    <section class="mb-4">
+        <h3>6. Data Retention</h3>
+        <p>
+            Historical records, including asset assignments, maintenance
+            activities, and retirement information, may be retained to support
+            organizational record keeping.
+        </p>
+    </section>
 
-<section class="mb-4">
-    <h4>7. Changes to This Policy</h4>
-    <p>
-        This Privacy Policy may be updated when application features or
-        information-handling practices change. Users should review this
-        page periodically for updates.
-    </p>
-</section>
+    <section class="mb-4">
+        <h3>7. Changes to This Policy</h3>
+        <p>
+            This Privacy Policy may be updated when application features or
+            data-handling practices change. Users should review this page
+            periodically for updates.
+        </p>
+    </section>
 
-<section class="mb-4">
-    <h4>8. Contact</h4>
-    <p>
-        For questions or concerns regarding this Privacy Policy or the
-        information stored in the system, please contact the administrator
-        of the organization operating the application.
-    </p>
-</section>
+    <section class="mb-4">
+        <h3>8. Contact</h3>
+        <p>
+            For questions about this Privacy Policy or the handling of
+            information within the application, please contact the system
+            administrator.
+        </p>
+    </section>
 
-<hr />
-<p class="text-muted small mb-0">
-    Inventory Management System &copy; @DateTime.Now.Year
-</p>
-```
+    <hr />
 
-\</div>
+    <footer class="text-muted text-center">
+        <small>Inventory Management System &copy; @DateTime.Now.Year</small>
+    </footer>
+</div>
