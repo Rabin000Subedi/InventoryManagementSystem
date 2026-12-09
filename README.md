@@ -2,6 +2,13 @@
 
 A web-based Inventory Management System built with ASP.NET Core MVC and C#. The application helps organizations manage products, stock quantities, employees, company assets, and asset maintenance records through a centralized system.
 
+## Application Screenshots
+
+### Dashboard
+
+![Inventory Management System Dashboard](screenshots/dashboard.png)
+
+
 ## Features
 
 ### Dashboard
