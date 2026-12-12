@@ -29,6 +29,7 @@ builder.Services
     })
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+// Implementing global authorization
 // Require authentication for all MVC controllers
 builder.Services.AddControllersWithViews(options =>
 {
@@ -51,6 +52,7 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure HTTP request pipeline
+// global exception handling
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
